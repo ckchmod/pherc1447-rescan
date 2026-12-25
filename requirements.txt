@@ -1,0 +1,10 @@
+# Reference environment, CPython 3.13.7 on macOS arm64
+google-crc32c==1.9.1
+numcodecs==0.18.0
+numpy==2.3.5
+packaging==26.4
+pillow==12.3.0
+scipy==1.16.3
+tifffile==2026.12.12
+typing-extensions==4.16.0
+vc-delta3d==0.3.2

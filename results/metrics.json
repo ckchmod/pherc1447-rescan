@@ -1,0 +1,144 @@
+{
+  "moving": "20250521151220-8.640um-1.2m-116keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "fixed": "20261223111419-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "inputs_bytes": 64216552,
+  "overlaps": [
+    0.9840711853235197,
+    0.7074590794243656,
+    0.6360540481160057,
+    0.6005712402504669
+  ],
+  "fit_count": 76,
+  "sites_scored": 48,
+  "flagged_test_sites": [],
+  "cross_validation": [
+    {
+      "smoothing": 0.0,
+      "capped_rmse": 1.5313449857373869
+    },
+    {
+      "smoothing": 0.0005,
+      "capped_rmse": 1.5331260000842788
+    },
+    {
+      "smoothing": 0.002,
+      "capped_rmse": 1.5384520509394193
+    },
+    {
+      "smoothing": 0.008,
+      "capped_rmse": 1.559507641643963
+    },
+    {
+      "smoothing": 0.03,
+      "capped_rmse": 1.6335881508307217
+    },
+    {
+      "smoothing": 0.1,
+      "capped_rmse": 1.843343047330889
+    },
+    {
+      "smoothing": 0.3,
+      "capped_rmse": 2.305852661717944
+    },
+    {
+      "smoothing": 1.0,
+      "capped_rmse": 3.2187755434950507
+    }
+  ],
+  "selected_smoothing": 0.0,
+  "distance_in_fixed_voxels": {
+    "orientation": {
+      "median": 32.60090148105326,
+      "p90": 40.96288580964256,
+      "max": 49.145103184619934,
+      "over_five": 48,
+      "rms": 33.11982479625683
+    },
+    "preview": {
+      "median": 8.235588769656722,
+      "p90": 13.674810008472168,
+      "max": 16.93691542994385,
+      "over_five": 41,
+      "rms": 9.691926901817714
+    },
+    "affine": {
+      "median": 6.866756207506695,
+      "p90": 10.982242619438084,
+      "max": 17.04163049535644,
+      "over_five": 34,
+      "rms": 7.422503728171636
+    },
+    "spline": {
+      "median": 0.860535872915178,
+      "p90": 1.5657986899946044,
+      "max": 3.0543092089902366,
+      "over_five": 0,
+      "rms": 1.088983660679294
+    }
+  },
+  "median_test_match_ncc": 0.9273359592920465,
+  "local_volume_checks": {
+    "probes": 1331,
+    "min_determinant": 1.1959805811711668,
+    "max_determinant": 1.199592354598116,
+    "min_relative_stretch": 0.998268673882264,
+    "max_relative_stretch": 1.0027233405548353
+  },
+  "new_mesh": {
+    "shape": [
+      229,
+      404
+    ],
+    "vertices": 72034,
+    "invalid": 20482,
+    "max_round_trip_in_source_voxels": 0.0017270084709283112
+  },
+  "example_CT": {
+    "gap": {
+      "old_xyz": [
+        4656,
+        3713,
+        13626
+      ],
+      "new_xyz": [
+        4014.426931862864,
+        5240.900337063716,
+        13347.447948350416
+      ],
+      "change_vs_affine_voxels": 6.075350483694577,
+      "ncc_affine": 0.4517626021223061,
+      "ncc_warp": 0.9600608293222402
+    },
+    "thin": {
+      "old_xyz": [
+        3597,
+        4094,
+        13451
+      ],
+      "new_xyz": [
+        5133.914639901104,
+        4823.086207903911,
+        13158.402223567135
+      ],
+      "change_vs_affine_voxels": 8.748640582322198,
+      "ncc_affine": -0.05445023337060337,
+      "ncc_warp": 0.9240833375165917
+    },
+    "lip": {
+      "old_xyz": [
+        3699,
+        4329,
+        12068
+      ],
+      "new_xyz": [
+        5020.2598411485205,
+        4576.69842899042,
+        11688.890417240513
+      ],
+      "change_vs_affine_voxels": 10.41545580507727,
+      "ncc_affine": 0.16796082273190074,
+      "ncc_warp": 0.9367910561291786
+    }
+  },
+  "inverse_grid_max_component": 0.05066905171520375
+}

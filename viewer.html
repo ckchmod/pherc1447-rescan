@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One scroll, two scans · PHerc. 1447</title>
+<style>
+:root{--ink:#132e30;--teal:#006e63;--mut:#526a6b;--page:#f6f4ed;--edge:#c5d1ca;--warm:#ffab88;--cool:#77e7da;--deep:#102427}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main,footer{max-width:1210px;margin:auto;padding:0 clamp(14px,3vw,36px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 0 16px;border-bottom:1px solid var(--edge)}
+.kicker, .mono{letter-spacing:.09em;text-transform:uppercase;font:600 12px/1.4 ui-monospace,monospace}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+header a{font-size:14px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(26px,5vw,78px);align-items:center;padding:25px 0}
+h1,h2{font:normal clamp(32px,4.3vw,59px)/1.1 Georgia,serif;margin:0;letter-spacing:-.038em}
+h2{font-size:clamp(25px,3.3vw,39px)}
+p{margin:0} .hero p,.grey{color:var(--mut)}
+.hero p{max-width:49ch;justify-self:end;font-size:16px}
+.lab{border-radius:12px;background:var(--deep);color:#f8f6f0;padding:clamp(12px,2vw,25px)}
+.choice,.seg,.pair,.axes,.foot,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.choice,.foot,.tools{justify-content:space-between}
+button,select{font:inherit;cursor:pointer;border:1px solid #426165;border-radius:6px;padding:8px 14px;color:#d8e7e2;background:transparent;font-size:14px;line-height:1.4}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.frame:focus-visible,.overflow:focus-visible{outline:3px solid #da8a53;outline-offset:3px}
+button[aria-pressed="true"]{background:var(--cool);color:var(--deep);border-color:var(--cool);font-weight:600}
+button:hover{border-color:var(--cool)}
+button:disabled{opacity:.4;cursor:default}
+.seg{gap:6px}
+.seg.mode{gap:0;flex-wrap:nowrap}
+.seg.mode button{border-radius:0}
+.seg.mode button:first-child{border-radius:6px 0 0 6px}
+.seg.mode button:last-child{border-radius:0 6px 6px 0}
+.seg.mode button[aria-pressed=true]{background:#e1ede8;border-color:#e1ede8}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px;align-items:start}
+figure{margin:0;min-width:0}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px;margin-bottom:8px;font-size:15px;letter-spacing:.01em}
+figcaption output{color:#c4ded9;font:14px ui-monospace,monospace}
+.frame{position:relative;overflow:hidden;border-radius:4px;cursor:crosshair;isolation:isolate;touch-action:pan-y;background:#122022;aspect-ratio:8/5;outline-offset:2px}
+.frame img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.cross{position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 1px #000);left:50%;top:50%}
+.cross:before,.cross:after{content:"";position:absolute;background:#fff099;left:0;right:0;top:50%;height:1px}
+.cross:after{transform:rotate(90deg)}
+.tools{margin:13px 0 5px;gap:10px;color:#c1d1d0;font-size:14px}
+.tools .legend{max-width:59ch}
+.warm{color:var(--warm)}.cool{color:var(--cool)}
+.axes{flex-wrap:nowrap;gap:8px;white-space:nowrap;font-size:13px}
+.axes input{width:125px;accent-color:var(--cool)}
+.axes button{font-size:17px;line-height:1;padding:7px 11px}
+.foot{padding-top:13px;margin-top:14px;border-top:1px solid #355154;color:#d9e6e3}
+.foot>div{display:flex;flex-direction:column;gap:3px}
+.foot .mono{color:#a7c1bf;font-size:11px}
+.foot output,.foot code{font:15px/1.5 ui-monospace,monospace}
+#pin{min-width:126px}
+.help{color:#afc5c3;font-size:13px;margin-top:13px}
+.results{padding:37px 0 32px}
+.results>p,.notes p{margin-top:13px;max-width:82ch}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;margin-top:22px;border-block:1px solid var(--edge);gap:12px}
+.numbers strong{display:block;font:normal 36px/1.3 Georgia,serif;color:var(--teal)}
+.numbers span{display:block;font-size:14px;color:var(--mut)}
+details{margin-top:22px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+.overflow{overflow:auto;max-height:468px;border:1px solid var(--edge);border-radius:6px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:9px 13px;border-bottom:1px solid var(--edge)}
+th{position:sticky;top:0;background:#e5ebe4;text-align:right}
+tbody tr:nth-child(even){background:#eeeee6}
+tbody tr:hover{background:#dbede3}
+.sort{display:inline-flex;gap:10px;align-items:center;margin:14px 0 2px;font-size:15px}
+select{color:var(--ink);border-color:var(--edge);padding:6px 10px}
+label{cursor:pointer}
+.better{color:#00665d;font-weight:600}
+.worse{color:#9a3922;font-weight:600}
+.notes{padding:22px 0;border-top:1px solid var(--edge)}
+footer{color:var(--mut);font-size:13px;padding-bottom:35px}
+footer p{max-width:92ch}
+@media(max-width:820px){.hero{display:block}.hero p{margin-top:11px;max-width:65ch}.pair{gap:10px}.foot output{font-size:14px}.tools{display:block}.axes{margin-top:12px}#pin{min-width:auto}.numbers strong{font-size:29px}}
+@media(max-width:620px){.hero{padding:16px 0}.hero p{font-size:15px}.choice{gap:11px}.choice .seg{width:100%;flex-wrap:nowrap}.choice button{font-size:13px;flex:1;padding:9px 4px}.pair{grid-template-columns:1fr;gap:12px;margin-top:14px}.frame{max-width:450px;margin:auto}.kicker{font-size:11px}.tools .legend{font-size:13px}.foot>div{width:100%}.axes{justify-content:space-between}.axes input{width:34vw}.numbers{grid-template-columns:1fr}.numbers div{display:grid;grid-template-columns:110px 1fr;align-items:center}.numbers strong{font-size:26px}.notes p,.results>p{font-size:15px}.results{padding-top:28px}header{padding:14px 0 10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="kicker">PHerc. 1447 &nbsp; / &nbsp; Rescan</div>
+ <a href="#tests">48 test sites ↓</a>
+</header>
+<section class="hero">
+ <h1>One scroll, two scans</h1>
+ <p>Compare the same papyrus at 116 and 99 keV. A single affine map misses small shifts in the sheets. A curved map follows them more closely.</p>
+</section>
+<noscript>This offline viewer uses JavaScript. The comparison plates and CSV records in the release also work without it.</noscript>
+<section class="lab" aria-label="Compare registered sections">
+  <div class="choice">
+    <div class="seg" id="sites" role="group" aria-label="Scroll region">
+      <button data-site="thin" aria-pressed="true">Thin sheet</button>
+      <button data-site="gap" aria-pressed="false">Air gap</button>
+      <button data-site="lip" aria-pressed="false">Folded edge</button>
+    </div>
+    <div class="seg mode" id="mode" role="group" aria-label="Comparison">
+      <button data-mode="overlay" aria-pressed="true">Overlays</button>
+      <button data-mode="raw" aria-pressed="false">Scans</button>
+    </div>
+  </div>
+  <div class="pair">
+   <figure>
+    <figcaption><span id="title0">Affine</span><output id="metric0"></output></figcaption>
+    <div class="frame" tabindex="0" role="group" aria-label="Left CT view" aria-describedby="hint"><img id="left" alt=""/><i class="cross"></i></div>
+   </figure>
+   <figure>
+    <figcaption><span id="title1">Spline</span><output id="metric1"></output></figcaption>
+    <div class="frame" tabindex="0" role="group" aria-label="Right CT view" aria-describedby="hint"><img id="right" alt=""/><i class="cross"></i></div>
+   </figure>
+  </div>
+  <div class="tools">
+   <p class="legend" id="legend"><span class="warm">Warm</span> and <span class="cool">cyan</span> edges show a mismatch. Grey shows agreement.</p>
+   <div class="axes">
+    <button aria-label="Previous slice" id="prev">−</button>
+    <input id="slice" type="range" min="0" max="4" value="2" step="1" aria-label="CT slice"/>
+    <button aria-label="Next slice" id="next">+</button>
+    <output class="mono" id="sliceLabel" for="slice"></output>
+   </div>
+  </div>
+  <div class="foot">
+   <div><span class="mono">2025 · Reference XYZ</span><output id="sourcePoint"></output></div>
+   <div><span class="mono">2026 · Spline XYZ</span><output id="newPoint"></output></div>
+   <button id="pin" aria-pressed="false">Pin point</button>
+  </div>
+  <p class="help" id="hint">Move over either view or use arrow keys. Click or press Enter to pin. Escape releases the point. Each view spans 2.21 mm. Correlation uses all five slices.</p>
+</section>
+<section class="results" id="tests">
+  <h2>How close is the match?</h2>
+  <p>The distance from the map’s prediction to a separate local CT match fell at 47 of 48 sites. The remaining site, number 12, was 0.04 voxels closer with the affine map. Each voxel in the 2026 scan spans 8.139 µm.</p>
+  <div class="numbers">
+    <div><strong id="medA"></strong><span>Median distance, affine</span></div>
+    <div><strong id="medS"></strong><span>Median distance, spline</span></div>
+    <div><strong id="p90"></strong><span>90th percentile, spline</span></div>
+  </div>
+  <details>
+    <summary>Inspect the 48 test sites</summary>
+    <p class="grey">Distances are in 2026 voxels. XYZ refers to the 2025 scan. Correlation is for the locally matched, filtered CT.</p>
+    <label class="sort">Order by <select id="order"><option value="site">Site number</option><option value="spline">Largest spline distance</option><option value="change">Largest gain</option><option value="corr">Lowest correlation</option></select></label>
+    <div class="overflow" tabindex="0" aria-label="Scrollable test results">
+      <table>
+        <thead><tr><th>Site</th><th>2025 XYZ</th><th>Preview</th><th>Affine</th><th>Spline</th><th>Correlation</th><th>Check</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+<section class="notes">
+ <h2>What this establishes</h2>
+ <p>The two scans are separate acquisitions of PHerc. 1447. The local warp uses 76 lower-resolution correspondences. All 48 checks use distinct higher-resolution regions in both scans. The automatic matches share a measurement method with the fit, and both use the same whole-scroll previews.</p>
+ <p>Surface transfers preserve errors in the input mesh. A close match cannot establish sheet identity, the position of a tear or the presence of ink. No human validation by the challenge team is implied.</p>
+</section>
+</main>
+<footer>
+ <p>Adapted from <a href="https://scrollprize.org/data_browser/PHerc1447">Vesuvius Challenge data</a>. Biblioteca Nazionale di Napoli, Officina dei Papiri Ercolanesi. CT acquired at ESRF Grenoble. Modified views and derived data under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Code and analysis developed with AI assistance.</p>
+</footer>
+<script type="application/json" id="data">__MEASUREMENTS__</script>
+<script>
+'use strict'
+const el = s => document.getElementById(s)
+const {images,stats,record,rows}=JSON.parse(el("data").textContent)
+const fmt=(x,n=2)=>x.toFixed(n)
+const all = s=>Array.from(document.querySelectorAll(s))
+const ref=stats.example_CT
+const D=record.deformation
+const units=xyz=>xyz.map((v,i)=>(v-D.centre[i])/D.scale)
+const grid=D.control_points.map(units)
+function warp(xyz){
+ const u=units(xyz)
+ const d=grid.map(p=>Math.hypot(u[0]-p[0],u[1]-p[1],u[2]-p[2]))
+ return record.transformation_matrix.map((r,j)=>{
+   let v=r[3]+D.affine[0][j]
+   for(let i=0;i<3;i++)v+=r[i]*xyz[i]+u[i]*D.affine[i+1][j]
+   for(let k=0;k<grid.length;k++)v-=d[k]*D.weights[k][j]
+   return v
+ })
+}
+let key='thin',mode='overlay',px=128,py=80,pin=false
+const clamp=(a,m)=>Math.min(m,Math.max(0,a))
+function pinPoint(state){
+ pin=state
+ el('pin').textContent=pin?"Release point":"Pin point"
+ el('pin').setAttribute("aria-pressed",String(pin))
+}
+function locationChange(){
+ const [x,y,z]=ref[key].old_xyz
+ const pos=[x+px-128,y+py-80,z+Number(el('slice').value)-2]
+ el('sourcePoint').textContent=pos.join('   ·   ')
+ el('newPoint').textContent=warp(pos).map(v=>fmt(v)).join('   ·   ')
+ all('.cross').forEach(c=>{c.style.left=((px+.5)/256*100)+'%';c.style.top=((py+.5)/160*100)+'%'})
+}
+function update(){
+ const k=Number(el("slice").value), spec=ref[key], frames=images[key][k]
+ const over=mode==='overlay'
+ const labels=over?["Affine","Spline"]:["May 2025","December 2026"]
+ const src=[over?3:0,over?4:2]
+ const vals=over?['r = '+fmt(spec.ncc_affine,3),'r = '+fmt(spec.ncc_warp,3)]:['116 keV','99 keV · spline']
+ ;["left","right"].forEach((id,i)=>{
+   el(id).src=frames[src[i]]
+   el(id).alt=labels[i]+" at Z "+(spec.old_xyz[2]+k-2)
+   el("title"+i).textContent=labels[i]
+   el("metric"+i).textContent=vals[i]
+ })
+ el('sliceLabel').textContent='Z '+(spec.old_xyz[2]+k-2)
+ el('slice').setAttribute('aria-valuetext',el('sliceLabel').textContent)
+ el('prev').disabled=k===0
+ el('next').disabled=k===4
+ el('legend').innerHTML=over?'<span class="warm">Warm</span> and <span class="cool">cyan</span> edges show a mismatch. Grey shows agreement.':'The 99 keV scan is resampled onto the original XY grid.'
+ all('[data-site]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.site===key)))
+ all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+ locationChange()
+}
+all('[data-site]').forEach(b=>b.onclick=()=>{key=b.dataset.site;px=128;py=80;el('slice').value=2;pinPoint(false);update()})
+all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update()})
+el("slice").oninput=update
+function changeSlice(delta){el('slice').value=clamp(Number(el('slice').value)+delta,4);update()}
+el("prev").onclick=()=>changeSlice(-1)
+el("next").onclick=()=>changeSlice(1)
+el("pin").onclick=()=>pinPoint(!pin)
+all('.frame').forEach(f=>{
+ function cursor(ev){
+  const b=f.getBoundingClientRect()
+  px=clamp(Math.floor((ev.clientX-b.left)*256/b.width),255)
+  py=clamp(Math.floor((ev.clientY-b.top)*160/b.height),159)
+  locationChange()
+ }
+ f.addEventListener('pointermove',ev=>{if(!pin&&ev.pointerType==='mouse')cursor(ev)})
+ f.onclick=ev=>{if(!pin)cursor(ev);pinPoint(!pin)}
+ f.onkeydown=ev=>{
+  const add={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}
+  if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pinPoint(!pin);return}
+  if(!Object.hasOwn(add,ev.key))return
+  ev.preventDefault()
+  const [dx,dy]=add[ev.key], k=ev.shiftKey?10:1
+  px=clamp(px+dx*k,255);py=clamp(py+dy*k,159)
+  locationChange()
+ }
+})
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')pinPoint(false)})
+function table(){
+ const out=el('tbl')
+ out.replaceChildren()
+ const compare={site:(a,b)=>a.site-b.site,spline:(a,b)=>b.spline-a.spline,
+                change:(a,b)=>(b.affine-b.spline)-(a.affine-a.spline),corr:(a,b)=>a.corr-b.corr}
+ for(const r of [...rows].sort(compare[el('order').value])){
+  const tr=document.createElement("tr")
+  const info=[r.site,r.xyz.map(n=>fmt(n,1)).join('  ·  '),fmt(r.preview),fmt(r.affine),fmt(r.spline),fmt(r.corr,3),r.ok?'OK':'Flagged']
+  info.forEach((s,i)=>{const td=document.createElement('td');td.textContent=s
+   if(i===4)td.className=r.spline<r.affine?'better':'worse'
+   tr.appendChild(td)})
+  out.appendChild(tr)
+ }
+}
+const scores=stats.distance_in_fixed_voxels
+el('medA').textContent=fmt(scores.affine.median)
+el('medS').textContent=fmt(scores.spline.median)
+el('p90').textContent=fmt(scores.spline.p90)
+el('order').onchange=table
+update()
+table()
+</script>
+</body>
+</html>
